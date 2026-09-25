@@ -40,7 +40,7 @@ const releases = [
   { 
     id: 5, 
     title: 'Leave Me Alone', 
-    type: 'Single // Coming Sept 25', 
+    type: 'Single // Out now', 
     description: 'Drifting further into the dark edges of attachment and nocturnal isolation.', 
     image: '/leavemealone.webp', 
     canScramble: false, 
@@ -143,13 +143,23 @@ export default function Music() {
 
                     <div className="w-full max-w-sm">
                       
-                      {track.id === 5 ? (
-                        <div className="bg-foreground/[0.02] border border-foreground/10 rounded-2xl py-3 px-5 text-center backdrop-blur-md mb-3 flex items-center justify-center">
-                          <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/40">Coming September 25</p>
-                        </div>
-                      ) : currentPlatform ? (
+                      {currentPlatform ? (
                         <div className="bg-foreground/[0.02] border border-foreground/10 rounded-2xl p-2 backdrop-blur-md overflow-hidden overscroll-contain mb-3 animate-fadeIn">
                           
+                          {/* === LEAVE ME ALONE (id: 5) === */}
+                          {track.id === 5 && currentPlatform === 'spotify' && (
+                            <iframe data-testid="embed-iframe" style={{ borderRadius: '12px', overscrollBehavior: 'contain' }} src="https://open.spotify.com/embed/track/1IGkLnU0hXGfxpRAs4PMGf?utm_source=generator&si=869a0a0fae80442e" width="100%" height="152" frameBorder="0" allowFullScreen={true} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" />
+                          )}
+                          {track.id === 5 && currentPlatform === 'apple' && (
+                            <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameBorder="0" height="175" style={{ width: '100%', maxWidth: '660px', overflow: 'hidden', background: 'transparent', borderRadius: '12px', overscrollBehavior: 'contain' }} sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/ua/song/leave-me-alone/6806905239?l=uk" loading="lazy" />
+                          )}
+                          {track.id === 5 && currentPlatform === 'soundcloud' && (
+                            <iframe width="100%" height="166" scrolling="no" frameBorder="no" allow="autoplay; encrypted-media" style={{ borderRadius: '12px', overscrollBehavior: 'contain', background: '#111111' }} src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2407182381&color=%23544639&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false" loading="lazy" />
+                          )}
+                          {track.id === 5 && currentPlatform === 'youtube' && (
+                            <div className="py-4 text-center text-[10px] font-mono text-foreground/50 uppercase tracking-widest">YouTube link pending</div>
+                          )}
+
                           {/* === CATHEDRAL (id: 4) === */}
                           {track.id === 4 && currentPlatform === 'spotify' && (
                             <iframe data-testid="embed-iframe" style={{ borderRadius: '12px', overscrollBehavior: 'contain' }} src="https://open.spotify.com/embed/track/11iZRBxAH3UAKWttr9L9dF?utm_source=generator&theme=0&si=515bd5ccb8744522" width="100%" height="152" frameBorder="0" allowFullScreen={true} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" />
@@ -217,29 +227,25 @@ export default function Music() {
                       <div className="flex flex-wrap gap-2 font-mono text-[9px] uppercase tracking-widest">
                         <button 
                           onClick={() => handleActivatePlatform(track.id, 'spotify')}
-                          disabled={track.id === 5}
-                          className={`px-3 py-1.5 rounded-md border transition-all ${track.id === 5 ? 'opacity-30 cursor-not-allowed border-foreground/10 text-foreground/30' : currentPlatform === 'spotify' ? 'border-foreground bg-foreground text-background' : 'border-foreground/10 text-foreground/50 hover:text-foreground'}`}
+                          className={`px-3 py-1.5 rounded-md border transition-all ${currentPlatform === 'spotify' ? 'border-foreground bg-foreground text-background' : 'border-foreground/10 text-foreground/50 hover:text-foreground'}`}
                         >
                           Spotify
                         </button>
                         <button 
                           onClick={() => handleActivatePlatform(track.id, 'apple')}
-                          disabled={track.id === 5}
-                          className={`px-3 py-1.5 rounded-md border transition-all ${track.id === 5 ? 'opacity-30 cursor-not-allowed border-foreground/10 text-foreground/30' : currentPlatform === 'apple' ? 'border-foreground bg-foreground text-background' : 'border-foreground/10 text-foreground/50 hover:text-foreground'}`}
+                          className={`px-3 py-1.5 rounded-md border transition-all ${currentPlatform === 'apple' ? 'border-foreground bg-foreground text-background' : 'border-foreground/10 text-foreground/50 hover:text-foreground'}`}
                         >
                           Apple Music
                         </button>
                         <button 
                           onClick={() => handleActivatePlatform(track.id, 'soundcloud')}
-                          disabled={track.id === 5}
-                          className={`px-3 py-1.5 rounded-md border transition-all ${track.id === 5 ? 'opacity-30 cursor-not-allowed border-foreground/10 text-foreground/30' : currentPlatform === 'soundcloud' ? 'border-foreground bg-foreground text-background' : 'border-foreground/10 text-foreground/50 hover:text-foreground'}`}
+                          className={`px-3 py-1.5 rounded-md border transition-all ${currentPlatform === 'soundcloud' ? 'border-foreground bg-foreground text-background' : 'border-foreground/10 text-foreground/50 hover:text-foreground'}`}
                         >
                           SoundCloud
                         </button>
                         <button 
                           onClick={() => handleActivatePlatform(track.id, 'youtube')}
-                          disabled={track.id === 5}
-                          className={`px-3 py-1.5 rounded-md border transition-all ${track.id === 5 ? 'opacity-30 cursor-not-allowed border-foreground/10 text-foreground/30' : currentPlatform === 'youtube' ? 'border-foreground bg-foreground text-background' : 'border-foreground/10 text-foreground/50 hover:text-foreground'}`}
+                          className={`px-3 py-1.5 rounded-md border transition-all ${currentPlatform === 'youtube' ? 'border-foreground bg-foreground text-background' : 'border-foreground/10 text-foreground/50 hover:text-foreground'}`}
                         >
                           YouTube
                         </button>
