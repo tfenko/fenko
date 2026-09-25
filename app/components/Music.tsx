@@ -157,7 +157,7 @@ export default function Music() {
                             <iframe width="100%" height="166" scrolling="no" frameBorder="no" allow="autoplay; encrypted-media" style={{ borderRadius: '12px', overscrollBehavior: 'contain', background: '#111111' }} src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2407182381&color=%23544639&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false" loading="lazy" />
                           )}
                           {track.id === 5 && currentPlatform === 'youtube' && (
-                            <div className="py-4 text-center text-[10px] font-mono text-foreground/50 uppercase tracking-widest">YouTube link pending</div>
+                            <iframe width="100%" height="152" src="https://www.youtube.com/embed/LhzSl8vEqYY?autoplay=1" title="YouTube video player" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen style={{ borderRadius: '12px', overscrollBehavior: 'contain' }} loading="lazy" />
                           )}
 
                           {/* === CATHEDRAL (id: 4) === */}
