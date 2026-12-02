@@ -51,12 +51,31 @@ export default function Music() {
   };
 
   const selectRelease = (release: (typeof releases)[number]) => {
+    const sameTrack = activeRelease?.id === release.id;
+    const wasPlaying = sameTrack && isPlaying;
     audioRef.current?.pause();
     audioRef.current = null;
-    setIsPlaying(false);
-    setActiveRelease(release);
-    setPlayerOpen(false);
     document.documentElement.style.setProperty('--artist-accent', release.accent);
+
+    if (sameTrack && wasPlaying) {
+      setIsPlaying(false);
+      return;
+    }
+
+    setActiveRelease(release);
+    setPlayerOpen(true);
+    setIsPlaying(false);
+
+    if (release.audio) {
+      const audio = new Audio(release.audio);
+      audioRef.current = audio;
+      audio.onplay = () => setIsPlaying(true);
+      audio.onpause = () => setIsPlaying(false);
+      audio.onended = () => setIsPlaying(false);
+      void audio.play().catch(() => {
+        setPlayerOpen(true);
+      });
+    }
   };
 
   const closePlayer = () => {
