@@ -37,7 +37,7 @@ function Visualizer({ active }: { active: boolean }) {
 export default function Music() {
   const [activeMood, setActiveMood] = useState('All tracks');
   const [activeRelease, setActiveRelease] = useState<(typeof releases)[number] | null>(null);
-  const [playerOpen, setPlayerOpen] = useState(false);
+  const [volume, setVolume] = useState(0.8);
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const currentMood = moods.find((mood) => mood.name === activeMood) ?? moods[0];
@@ -52,36 +52,32 @@ export default function Music() {
 
   const selectRelease = (release: (typeof releases)[number]) => {
     const sameTrack = activeRelease?.id === release.id;
-    const wasPlaying = sameTrack && isPlaying;
-    audioRef.current?.pause();
-    audioRef.current = null;
-    document.documentElement.style.setProperty('--artist-accent', release.accent);
-
-    if (sameTrack && wasPlaying) {
-      setIsPlaying(false);
+    if (sameTrack) {
+      if (isPlaying) audioRef.current?.pause();
+      else void audioRef.current?.play().catch(() => {});
       return;
     }
 
+    audioRef.current?.pause();
+    document.documentElement.style.setProperty('--artist-accent', release.accent);
     setActiveRelease(release);
-    setPlayerOpen(true);
     setIsPlaying(false);
-
-    if (release.audio) {
-      const audio = new Audio(release.audio);
-      audioRef.current = audio;
-      audio.onplay = () => setIsPlaying(true);
-      audio.onpause = () => setIsPlaying(false);
-      audio.onended = () => setIsPlaying(false);
-      void audio.play().catch(() => {
-        setPlayerOpen(true);
-      });
-    }
+    const audio = new Audio(release.audio);
+    audio.volume = volume;
+    audioRef.current = audio;
+    audio.onplay = () => setIsPlaying(true);
+    audio.onpause = () => setIsPlaying(false);
+    audio.onended = () => {
+      setIsPlaying(false);
+      const nextIndex = (releases.findIndex((track) => track.id === release.id) + 1) % releases.length;
+      selectRelease(releases[nextIndex]);
+    };
+    void audio.play().catch(() => setIsPlaying(false));
   };
 
   const closePlayer = () => {
     audioRef.current?.pause();
     setIsPlaying(false);
-    setPlayerOpen(false);
     setActiveRelease(null);
   };
 
@@ -137,37 +133,15 @@ export default function Music() {
       </div>
 
       {activeRelease && (
-        <aside aria-label={`Player for ${activeRelease.title}`} className={`player-dock fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-xl overflow-hidden rounded-2xl border border-white/15 bg-[#171311] p-3 shadow-xl shadow-black/50 [padding-bottom:max(0.75rem,env(safe-area-inset-bottom))] sm:inset-x-6 sm:bottom-5 sm:p-4 ${playerOpen ? 'min-h-[196px]' : 'h-[76px]'}`}>
-          <div className="mb-3 flex h-11 items-center gap-3">
-            <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-md"><Image src={activeRelease.image} alt="" fill sizes="44px" className="object-cover" /></div>
-            <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium">{activeRelease.title}</p><p className="text-[10px] uppercase tracking-[0.12em] text-white/45">FENKO · {activeRelease.audio ? 'Local audio' : 'Spotify'}</p></div>
-            {!playerOpen && <button type="button" onClick={() => setPlayerOpen(true)} className="rounded-full bg-[#c78d70] px-4 py-2 text-xs font-semibold text-[#201713]">Open</button>}
-            <button type="button" onClick={playerOpen ? collapsePlayer : closePlayer} className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/20 text-lg text-white/70 transition-colors hover:border-[#d7a384] hover:text-[#d7a384]" aria-label={playerOpen ? 'Close player' : 'Dismiss selection'}>{playerOpen ? '−' : '×'}</button>
-          </div>
-
-          {playerOpen && (
-            <>
-              <div className="player-visualizer">
-                <div className="mb-2 flex items-center justify-between">
-                  <span className="text-[9px] uppercase tracking-[0.16em] text-white/45">Visualizer</span>
-                  <span className="text-[9px] uppercase tracking-[0.16em] text-[var(--artist-accent)]">{isPlaying ? 'Live audio' : 'Ready'}</span>
-                </div>
-                <Visualizer active={Boolean(activeRelease.audio && isPlaying)} />
-                {activeRelease.audio ? (
-                  <audio ref={audioRef} className="mt-3 block w-full" controls preload="none" src={activeRelease.audio} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)} />
-                ) : (
-                  <p className="mt-2 text-[10px] text-white/40">Atmosphere mode for Spotify playback.</p>
-                )}
-              </div>
-
-              {!activeRelease.audio && (
-                <div className="mt-3">
-                  <p className="mb-2 text-[10px] uppercase tracking-[0.14em] text-white/45">Play on Spotify</p>
-                  <iframe key={activeRelease.id} title={`Play ${activeRelease.title} on Spotify`} className="block w-full" style={{ borderRadius: '10px' }} src={`https://open.spotify.com/embed/track/${activeRelease.id}?utm_source=generator`} height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" />
-                </div>
-              )}
-            </>
-          )}
+        <aside aria-label={`Player for ${activeRelease.title}`} className="fixed inset-x-3 bottom-3 z-[60] mx-auto flex max-w-3xl items-center gap-1.5 rounded-2xl border border-white/15 bg-[#171311]/95 px-2.5 py-2 shadow-xl shadow-black/50 backdrop-blur-xl [padding-bottom:max(0.5rem,env(safe-area-inset-bottom))] sm:inset-x-6 sm:bottom-5 sm:gap-3 sm:px-4">
+          <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-md sm:h-11 sm:w-11"><Image src={activeRelease.image} alt="" fill sizes="44px" className="object-cover" /></div>
+          <div className="min-w-0 w-16 shrink-0 sm:w-36"><p className="truncate text-[11px] font-medium sm:text-sm">{activeRelease.title}</p><p className="hidden text-[9px] uppercase tracking-[0.12em] text-white/45 sm:block">FENKO · NOW PLAYING</p></div>
+          <button type="button" onClick={() => changeTrack(-1)} aria-label="Previous track" className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-white/75 hover:bg-white/10 hover:text-white"><svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true"><path d="M6 5h2v14H6zm13 1v12L9 12z" /></svg></button>
+          <button type="button" onClick={togglePlayback} aria-label={isPlaying ? 'Pause' : 'Play'} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#d7a384] text-[#211a17]"><PlayIcon paused={isPlaying} /></button>
+          <button type="button" onClick={() => changeTrack(1)} aria-label="Next track" className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-white/75 hover:bg-white/10 hover:text-white"><svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true"><path d="M16 5h2v14h-2zM5 6v12l10-6z" /></svg></button>
+          <div className="hidden min-w-0 flex-1 sm:block"><Visualizer active={isPlaying} /></div>
+          <label className="flex shrink-0 items-center gap-1 text-white/60" aria-label="Volume"><svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm12.5 3a3.5 3.5 0 00-2-3.16v6.32a3.5 3.5 0 002-3.16zm-2-8.5v2.06a7 7 0 010 12.88v2.06a9 9 0 000-17z" /></svg><input type="range" min="0" max="1" step="0.01" value={volume} onChange={(event) => changeVolume(Number(event.target.value))} className="w-10 accent-[#d7a384] sm:w-20" /></label>
+          <button type="button" onClick={closePlayer} aria-label="Close player" className="grid h-8 w-7 shrink-0 place-items-center rounded-full text-lg text-white/45 hover:bg-white/10 hover:text-white">×</button>
         </aside>
       )}
     </section>
