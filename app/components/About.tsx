@@ -2,23 +2,17 @@ import Image from 'next/image';
 
 export default function About() {
   return (
-    <section id="about" className="bg-[#e9e0d6] px-6 py-24 text-[#211a17] sm:px-10 sm:py-32 lg:px-16">
-      <div className="mx-auto grid max-w-[1440px] gap-12 md:grid-cols-12 md:items-center lg:gap-20">
-        <div className="relative aspect-[4/5] w-full max-w-[400px] overflow-hidden rounded-[1.25rem] bg-[#c9b9aa] md:col-span-5 md:mx-auto">
-          <Image src="/ava2.webp" alt="FENKO artist portrait" fill sizes="(max-width: 768px) 90vw, 400px" quality={100} className="object-cover object-center" />
-          <div className="absolute inset-x-0 bottom-0 flex justify-between bg-gradient-to-t from-black/65 to-transparent px-5 pb-5 pt-16 text-[10px] uppercase tracking-[0.18em] text-white/80"><span>FENKO</span><span>Lviv, UA</span></div>
+    <section id="about" className="bg-[#100d0c] px-6 py-14 text-[#f5eee7] sm:px-10 sm:py-16 lg:px-16">
+      <div className="mx-auto grid max-w-[1100px] gap-8 md:grid-cols-[220px_1fr] md:items-center lg:gap-12">
+        <div className="relative aspect-[4/5] w-full max-w-[220px] overflow-hidden rounded-xl bg-white/5">
+          <Image src="/ava2.webp" alt="FENKO artist portrait" fill sizes="(max-width: 768px) 80vw, 220px" className="object-cover object-center" />
+          <div className="absolute inset-x-0 bottom-0 flex justify-between bg-gradient-to-t from-black/70 to-transparent px-4 pb-4 pt-12 text-[9px] uppercase tracking-[0.16em] text-white/75"><span>FENKO</span><span>Lviv, UA</span></div>
         </div>
-        <div className="md:col-span-7">
-          <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9b6249]">A little about the artist</p>
-          <h2 className="max-w-3xl font-serif text-5xl font-medium leading-[0.98] tracking-[-0.06em] sm:text-7xl">A world built for the hours <span className="font-serif italic text-[#9b6249]">after dark.</span></h2>
-          <div className="mt-9 max-w-2xl space-y-5 text-base leading-relaxed text-[#62564f] sm:text-lg">
-            <p>FENKO is an independent artist and producer from Lviv, Ukraine, making alternative R&amp;B with a cinematic edge.</p>
-            <p>Intimate vocals, shadowy textures and honest songwriting turn fleeting moments into songs that linger long after the night is over.</p>
-          </div>
-          <div className="mt-10 grid grid-cols-2 gap-5 border-t border-[#211a17]/15 pt-5 text-sm">
-            <div><span className="block text-[#8a7e75]">Based in</span><span className="mt-1 block font-medium">Lviv, Ukraine</span></div>
-            <div><span className="block text-[#8a7e75]">Sound</span><span className="mt-1 block font-medium">Alternative R&amp;B</span></div>
-          </div>
+        <div>
+          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#c78d70]">A little about the artist</p>
+          <h2 className="max-w-2xl font-serif text-4xl font-medium leading-[0.98] tracking-[-0.05em] sm:text-6xl">A world built for the hours <span className="font-serif italic text-[#c78d70]">after dark.</span></h2>
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/60 sm:text-base">FENKO is an independent artist and producer from Lviv, Ukraine, making alternative R&amp;B with a cinematic edge. Intimate vocals and shadowy textures turn fleeting moments into songs that linger.</p>
+          <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-4 text-xs"><span><span className="text-white/40">Based in</span><span className="ml-2">Lviv, Ukraine</span></span><span><span className="text-white/40">Sound</span><span className="ml-2">Alternative R&amp;B</span></span></div>
         </div>
       </div>
     </section>
