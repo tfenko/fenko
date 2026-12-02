@@ -9,15 +9,15 @@ const platforms = [
 
 export default function Hero() {
   return (
-    <section className="relative isolate flex min-h-[92svh] items-end overflow-hidden bg-[#15110f] text-[#f5eee7] sm:min-h-screen">
+    <section className="relative isolate flex min-h-[92svh] items-center overflow-hidden bg-[#15110f] text-[#f5eee7] sm:min-h-screen">
       <Image src="/vibe.webp" alt="" fill priority sizes="100vw" className="absolute inset-0 -z-20 object-cover object-center opacity-35" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#15110f]/95 via-[#15110f]/65 to-[#15110f]/20" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#15110f] via-transparent to-[#15110f]/35" />
-      <div className="mx-auto w-full max-w-[1440px] px-6 pb-12 pt-36 sm:px-10 sm:pb-16 lg:px-16">
-        <div className="mb-8 flex items-center gap-4 text-[11px] uppercase tracking-[0.22em] text-[#d09878]">
+      <div className="mx-auto w-full max-w-[1440px] px-6 py-28 sm:px-10 lg:px-16">
+        <div className="mb-6 flex items-center gap-4 text-[11px] uppercase tracking-[0.22em] text-[#d09878]">
           <span className="h-px w-10 bg-[#d09878]" /> Independent artist · Lviv, Ukraine
         </div>
-        <h1 className="max-w-6xl text-[clamp(4rem,16vw,15rem)] font-medium leading-[0.76] tracking-[-0.09em]">FENKO</h1>
+        <h1 className="max-w-6xl font-serif text-[clamp(5rem,18vw,16rem)] font-medium leading-[0.76] tracking-[-0.09em]">FENKO</h1>
         <div className="mt-12 grid gap-8 border-t border-white/20 pt-7 md:grid-cols-12 md:items-end">
           <p className="text-xl leading-snug text-white/75 sm:text-2xl md:col-span-5">Songs for the part of the night that stays with you.</p>
           <div className="flex flex-wrap gap-3 md:col-span-7 md:justify-end">
