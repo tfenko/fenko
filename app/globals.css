@@ -48,3 +48,42 @@ input:focus-visible,
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+
+.sound-ring {
+  position: absolute;
+  top: 50%;
+  left: 76%;
+  width: min(72vw, 62rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(199 141 112 / 28%);
+  border-radius: 50%;
+  box-shadow: inset 0 0 80px rgb(199 141 112 / 3%), 0 0 60px rgb(199 141 112 / 4%);
+  transform: translate(-50%, -50%) scale(.48);
+  opacity: 0;
+  animation: sound-ring-pulse 8s cubic-bezier(.2,.65,.3,1) infinite;
+  will-change: transform, opacity;
+}
+
+.sound-ring-two { animation-delay: -2.65s; }
+.sound-ring-three { animation-delay: -5.3s; }
+
+@keyframes sound-ring-pulse {
+  0% { transform: translate(-50%, -50%) scale(.48); opacity: 0; }
+  12% { opacity: .55; }
+  78% { opacity: .16; }
+  100% { transform: translate(-50%, -50%) scale(1.35); opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  .sound-ring {
+    left: 83%;
+    width: 110vw;
+    border-color: rgb(199 141 112 / 20%);
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sound-ring { animation: none; opacity: .16; transform: translate(-50%, -50%) scale(.95); }
+}
