@@ -95,16 +95,16 @@ export default function Music() {
   };
 
   return (
-    <section id="music" className="relative z-10 w-full bg-background text-foreground py-16 md:py-24 px-6 md:px-16 flex flex-col justify-center border-t border-foreground/10 transition-colors duration-600">
-      <div className="max-w-5xl mx-auto w-full relative z-10">
+    <section id="music" className="relative z-10 w-full bg-background text-foreground py-24 md:py-32 px-6 md:px-16 flex flex-col justify-center border-t border-foreground/10 transition-colors duration-300">
+      <div className="max-w-7xl mx-auto w-full relative z-10">
         
         {/* Заголовок секції */}
         <div className="mb-10 md:mb-14 border-b border-foreground/10 pb-5 flex flex-col sm:flex-row justify-between items-center sm:items-end text-center sm:text-left gap-4">
           <div>
-            <p className="font-sans text-[9px] tracking-[0.5em] text-foreground/40 uppercase mb-2">// Archives</p>
-            <h2 className={`${cormorant.className} text-3xl md:text-4xl font-light tracking-tight text-foreground`}>Discography</h2>
+            <p className="font-sans text-xs tracking-[0.18em] text-foreground/50 uppercase mb-3">// Archives</p>
+            <h2 className={`${cormorant.className} text-4xl md:text-6xl font-semibold tracking-[-0.06em] text-foreground`}>Discography</h2>
           </div>
-          <span className="text-[9px] font-mono text-foreground/30 tracking-widest hidden sm:block">FENKO // ARCHIVE</span>
+          <span className="text-xs font-mono text-foreground/40 tracking-widest hidden sm:block">FENKO // ARCHIVE</span>
         </div>
 
         {/* Список треків */}
@@ -115,29 +115,29 @@ export default function Music() {
             return (
               <div key={track.id}>
                 <div 
-                  className={`flex flex-col lg:flex-row gap-8 lg:gap-14 items-center ${index % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`} 
+                  className={`flex flex-col lg:flex-row gap-8 lg:gap-16 items-center ${index % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`} 
                   onMouseEnter={() => setHoveredTrackId(track.id)} 
                   onMouseLeave={() => setHoveredTrackId(null)}
                 >
                   
                   {/* Обкладинка без рамок */}
-                  <div className="relative w-full lg:w-[40%] aspect-square max-w-[330px] overflow-hidden bg-foreground/5 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.3)] group">
+                  <div className="relative w-full lg:w-[44%] aspect-square max-w-[520px] overflow-hidden bg-foreground/5 rounded-2xl group">
                     <Image 
                       src={track.image} 
                       alt={`${track.title} cover art`} 
                       fill
-                      className="object-cover grayscale contrast-125 transition-all duration-1000 group-hover:scale-105 group-hover:grayscale-0 group-hover:opacity-90" 
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.02]" 
                     />
                     <div className="absolute inset-0 bg-foreground/10 opacity-20 group-hover:opacity-0 transition-opacity duration-700" />
                   </div>
 
                   <div className="w-full lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left">
-                    <span className="text-[9px] font-mono tracking-[0.3em] uppercase text-foreground/40 mb-2 block">{track.type}</span>
-                    <h3 className={`${cormorant.className} text-2xl md:text-3xl font-light mb-3 text-foreground`}>
+                    <span className="text-xs font-mono tracking-[0.14em] uppercase text-foreground/50 mb-3 block">{track.type}</span>
+                    <h3 className={`${cormorant.className} text-3xl md:text-5xl font-semibold tracking-[-0.04em] mb-4 text-foreground`}>
                       <ScrambleText text={track.title} isHovered={hoveredTrackId === track.id} enabled={track.canScramble} />
                     </h3>
                     
-                    <p className="text-foreground/60 text-xs md:text-sm leading-relaxed mb-5 max-w-sm">
+                    <p className="text-foreground/65 text-base md:text-lg leading-relaxed mb-6 max-w-md">
                       {track.description}
                     </p>
 
@@ -219,15 +219,15 @@ export default function Music() {
                         </div>
                       ) : (
                         <div className="bg-foreground/[0.02] border border-foreground/10 rounded-2xl py-3 px-5 text-center backdrop-blur-md mb-3 flex items-center justify-center">
-                          <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-foreground/40">Select platform to listen</p>
+                          <p className="text-xs font-mono uppercase tracking-[0.12em] text-foreground/50">Select platform to listen</p>
                         </div>
                       )}
 
                       {/* Кнопки перемикання платформ */}
-                      <div className="flex flex-wrap gap-2 font-mono text-[9px] uppercase tracking-widest">
+                      <div className="flex flex-wrap gap-2 font-mono text-xs uppercase tracking-[0.08em]">
                         <button 
                           onClick={() => handleActivatePlatform(track.id, 'spotify')}
-                          className={`px-3 py-1.5 rounded-md border transition-all ${currentPlatform === 'spotify' ? 'border-foreground bg-foreground text-background' : 'border-foreground/10 text-foreground/50 hover:text-foreground'}`}
+                          className={`px-4 py-2.5 rounded-full border transition-colors ${currentPlatform === 'spotify' ? 'border-foreground bg-foreground text-background' : 'border-foreground/10 text-foreground/50 hover:text-foreground'}`}
                         >
                           Spotify
                         </button>
