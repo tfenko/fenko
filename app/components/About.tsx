@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 export default function About() {
   return (
-    <section id="about" className="bg-[#100d0c] px-6 py-14 text-[#f5eee7] sm:px-10 sm:py-16 lg:px-16">
+    <section id="about" className="scroll-enter bg-[#100d0c] px-6 py-14 text-[#f5eee7] sm:px-10 sm:py-16 lg:px-16">
       <div className="mx-auto grid max-w-[1100px] gap-8 md:grid-cols-[220px_1fr] md:items-center lg:gap-12">
         <div className="relative aspect-[4/5] w-full max-w-[220px] overflow-hidden rounded-xl bg-white/5">
           <Image src="/ava2.png" alt="FENKO artist portrait" fill sizes="(max-width: 768px) 80vw, 220px" className="object-cover object-center" />
