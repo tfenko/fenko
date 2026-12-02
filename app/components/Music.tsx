@@ -1,267 +1,38 @@
-'use client';
-
-import { useState, useEffect } from 'react';
-import { Cormorant_Garamond } from 'next/font/google';
 import Image from 'next/image';
 
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['300', '400'],
-});
-
-function ScrambleText({ text, isHovered, enabled }: { text: string; isHovered: boolean; enabled: boolean }) {
-  const [displayText, setDisplayText] = useState(text);
-  const chars = 'XØR█▓░🤖01_//';
-
-  useEffect(() => {
-    if (!enabled || !isHovered) {
-      setDisplayText(text);
-      return;
-    }
-    let iterations = 0;
-    const interval = setInterval(() => {
-      setDisplayText(() =>
-        text.split('').map((char, index) => {
-          if (char === ' ') return ' ';
-          if (index < iterations) return text[index];
-          return chars[Math.floor(Math.random() * chars.length)];
-        }).join('')
-      );
-      if (iterations >= text.length) clearInterval(interval);
-      iterations += 1 / 3;
-    }, 30);
-    return () => clearInterval(interval);
-  }, [isHovered, text, enabled]);
-
-  return <>{displayText}</>;
-}
-
 const releases = [
-  { 
-    id: 5, 
-    title: 'Leave Me Alone', 
-    type: 'Single // Out now', 
-    description: 'Drifting further into the dark edges of attachment and nocturnal isolation.', 
-    image: '/leavemealone.webp', 
-    canScramble: false, 
-  },
-  { 
-    id: 4, 
-    title: 'Cathedral', 
-    type: 'Single // Out now', 
-    description: 'Echoes in high stone arches. Shadows falling across sacred space.', 
-    image: '/cover4.webp', 
-    canScramble: true, 
-  },
-  { 
-    id: 3, 
-    title: 'Still Get Close', 
-    type: 'Single // Out now', 
-    description: 'You make me lose my mind. Every single time.', 
-    image: '/cover3.webp', 
-    canScramble: false, 
-  },
-  { 
-    id: 2, 
-    title: 'Half Real', 
-    type: 'Single // Out now', 
-    description: 'Navigating the duality of a haunting relationship. Love that feels both real and illusory.', 
-    image: '/halfreal-2.webp', 
-    canScramble: true, 
-  },
-  { 
-    id: 1, 
-    title: 'Deep End', 
-    type: 'Single // Out now', 
-    description: 'A deep dive into the weight of attachment. Salt on skin, dust in lungs.', 
-    image: '/deepend.webp', 
-    canScramble: false, 
-  },
+  { title: 'Leave Me Alone', date: 'Latest single', image: '/leavemealone.webp', href: 'https://open.spotify.com/track/1IGkLnU0hXGfxpRAs4PMGf' },
+  { title: 'Cathedral', date: 'Single', image: '/cover4.webp', href: 'https://open.spotify.com/track/11iZRBxAH3UAKWttr9L9dF' },
+  { title: 'Still Get Close', date: 'Single', image: '/cover3.webp', href: 'https://open.spotify.com/track/2bHUTKRBxnVq4MNF4ngvC4' },
+  { title: 'Half Real', date: 'Single', image: '/halfreal-2.webp', href: 'https://open.spotify.com/track/6UOYiUahxxA4wWBawrfmzY' },
+  { title: 'Deep End', date: 'Single', image: '/deepend.webp', href: 'https://open.spotify.com/track/1EG19rhMAOtv57SfzxfG6V' },
 ];
 
 export default function Music() {
-  const [hoveredTrackId, setHoveredTrackId] = useState<number | null>(null);
-  
-  const [activePlatforms, setActivePlatforms] = useState<{ [key: number]: 'spotify' | 'apple' | 'soundcloud' | 'youtube' | null }>({
-    5: null,
-    4: null,
-    3: null,
-    2: null,
-    1: null,
-  });
-
-  const handleActivatePlatform = (trackId: number, platform: 'spotify' | 'apple' | 'soundcloud' | 'youtube') => {
-    setActivePlatforms(prev => ({ ...prev, [trackId]: platform }));
-  };
-
   return (
-    <section id="music" className="relative z-10 w-full bg-background text-foreground py-24 md:py-32 px-6 md:px-16 flex flex-col justify-center border-t border-foreground/10 transition-colors duration-300">
-      <div className="max-w-7xl mx-auto w-full relative z-10">
-        
-        {/* Заголовок секції */}
-        <div className="mb-10 md:mb-14 border-b border-foreground/10 pb-5 flex flex-col sm:flex-row justify-between items-center sm:items-end text-center sm:text-left gap-4">
-          <div>
-            <p className="font-sans text-xs tracking-[0.18em] text-foreground/50 uppercase mb-3">// Archives</p>
-            <h2 className={`${cormorant.className} text-4xl md:text-6xl font-semibold tracking-[-0.06em] text-foreground`}>Discography</h2>
-          </div>
-          <span className="text-xs font-mono text-foreground/40 tracking-widest hidden sm:block">FENKO // ARCHIVE</span>
+    <section id="music" className="bg-[#15110f] px-6 py-24 text-[#f5eee7] sm:px-10 sm:py-32 lg:px-16">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="mb-12 flex flex-col gap-5 border-b border-white/15 pb-7 sm:flex-row sm:items-end sm:justify-between">
+          <div><p className="mb-3 text-[11px] uppercase tracking-[0.2em] text-[#d09878]">The songs</p><h2 className="text-5xl font-medium tracking-[-0.06em] sm:text-7xl">Selected releases</h2></div>
+          <p className="max-w-sm text-sm leading-relaxed text-white/55">A starting point. Listen to the latest singles and follow the sound as it unfolds.</p>
         </div>
-
-        {/* Список треків */}
-        <div className="flex flex-col">
-          {releases.map((track, index) => {
-            const currentPlatform = activePlatforms[track.id];
-
-            return (
-              <div key={track.id}>
-                <div 
-                  className={`flex flex-col lg:flex-row gap-8 lg:gap-16 items-center ${index % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`} 
-                  onMouseEnter={() => setHoveredTrackId(track.id)} 
-                  onMouseLeave={() => setHoveredTrackId(null)}
-                >
-                  
-                  {/* Обкладинка без рамок */}
-                  <div className="relative w-full lg:w-[44%] aspect-square max-w-[520px] overflow-hidden bg-foreground/5 rounded-2xl group">
-                    <Image 
-                      src={track.image} 
-                      alt={`${track.title} cover art`} 
-                      fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.02]" 
-                    />
-                    <div className="absolute inset-0 bg-foreground/10 opacity-20 group-hover:opacity-0 transition-opacity duration-700" />
-                  </div>
-
-                  <div className="w-full lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left">
-                    <span className="text-xs font-mono tracking-[0.14em] uppercase text-foreground/50 mb-3 block">{track.type}</span>
-                    <h3 className={`${cormorant.className} text-3xl md:text-5xl font-semibold tracking-[-0.04em] mb-4 text-foreground`}>
-                      <ScrambleText text={track.title} isHovered={hoveredTrackId === track.id} enabled={track.canScramble} />
-                    </h3>
-                    
-                    <p className="text-foreground/65 text-base md:text-lg leading-relaxed mb-6 max-w-md">
-                      {track.description}
-                    </p>
-
-                    <div className="w-full max-w-sm">
-                      
-                      {currentPlatform ? (
-                        <div className="bg-foreground/[0.02] border border-foreground/10 rounded-2xl p-2 backdrop-blur-md overflow-hidden overscroll-contain mb-3 animate-fadeIn">
-                          
-                          {/* === LEAVE ME ALONE (id: 5) === */}
-                          {track.id === 5 && currentPlatform === 'spotify' && (
-                            <iframe data-testid="embed-iframe" style={{ borderRadius: '12px', overscrollBehavior: 'contain' }} src="https://open.spotify.com/embed/track/1IGkLnU0hXGfxpRAs4PMGf?utm_source=generator&si=869a0a0fae80442e" width="100%" height="152" frameBorder="0" allowFullScreen={true} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" />
-                          )}
-                          {track.id === 5 && currentPlatform === 'apple' && (
-                            <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameBorder="0" height="175" style={{ width: '100%', maxWidth: '660px', overflow: 'hidden', background: 'transparent', borderRadius: '12px', overscrollBehavior: 'contain' }} sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/ua/song/leave-me-alone/6806905239?l=uk" loading="lazy" />
-                          )}
-                          {track.id === 5 && currentPlatform === 'soundcloud' && (
-                            <iframe width="100%" height="166" scrolling="no" frameBorder="no" allow="autoplay; encrypted-media" style={{ borderRadius: '12px', overscrollBehavior: 'contain', background: '#111111' }} src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2407182381&color=%23544639&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false" loading="lazy" />
-                          )}
-                          {track.id === 5 && currentPlatform === 'youtube' && (
-                            <iframe width="100%" height="152" src="https://www.youtube.com/embed/LhzSl8vEqYY?autoplay=1" title="YouTube video player" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen style={{ borderRadius: '12px', overscrollBehavior: 'contain' }} loading="lazy" />
-                          )}
-
-                          {/* === CATHEDRAL (id: 4) === */}
-                          {track.id === 4 && currentPlatform === 'spotify' && (
-                            <iframe data-testid="embed-iframe" style={{ borderRadius: '12px', overscrollBehavior: 'contain' }} src="https://open.spotify.com/embed/track/11iZRBxAH3UAKWttr9L9dF?utm_source=generator&theme=0&si=515bd5ccb8744522" width="100%" height="152" frameBorder="0" allowFullScreen={true} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" />
-                          )}
-                          {track.id === 4 && currentPlatform === 'apple' && (
-                            <iframe allow="autoplay *; encrypted-media *;" frameBorder="0" height="150" style={{ width: '100%', maxWidth: '660px', overflow: 'hidden', background: 'transparent', borderRadius: '12px', overscrollBehavior: 'contain' }} sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/ua/album/cathedral/6809848133?i=6809848138&theme=dark" loading="lazy" />
-                          )}
-                          {track.id === 4 && currentPlatform === 'soundcloud' && (
-                            <iframe width="100%" height="166" scrolling="no" frameBorder="no" allow="autoplay; encrypted-media" style={{ borderRadius: '12px', overscrollBehavior: 'contain', background: '#111111' }} src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2398922181&color=%23141516&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false" loading="lazy" />
-                          )}
-                          {track.id === 4 && currentPlatform === 'youtube' && (
-                            <iframe width="100%" height="152" src="https://www.youtube.com/embed/I-FCfU379ls?autoplay=1" title="YouTube video player" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen style={{ borderRadius: '12px', overscrollBehavior: 'contain' }} loading="lazy" />
-                          )}
-
-                          {/* === STILL GET CLOSE (id: 3) === */}
-                          {track.id === 3 && currentPlatform === 'spotify' && (
-                            <iframe data-testid="embed-iframe" style={{ borderRadius: '12px', overscrollBehavior: 'contain' }} src="https://open.spotify.com/embed/track/2bHUTKRBxnVq4MNF4ngvC4?utm_source=generator&theme=0&si=681075c6ae1d4c67" width="100%" height="152" frameBorder="0" allowFullScreen={true} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" />
-                          )}
-                          {track.id === 3 && currentPlatform === 'apple' && (
-                            <iframe allow="autoplay *; encrypted-media *;" frameBorder="0" height="150" style={{ width: '100%', maxWidth: '660px', overflow: 'hidden', background: 'transparent', borderRadius: '12px', overscrollBehavior: 'contain' }} sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/ua/song/still-get-close/6781459464?theme=dark" loading="lazy" />
-                          )}
-                          {track.id === 3 && currentPlatform === 'soundcloud' && (
-                            <iframe width="100%" height="166" scrolling="no" frameBorder="no" allow="autoplay; encrypted-media" style={{ borderRadius: '12px', overscrollBehavior: 'contain', background: '#111111' }} src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2344733477&color=%23151416&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true" loading="lazy" />
-                          )}
-                          {track.id === 3 && currentPlatform === 'youtube' && (
-                            <iframe width="100%" height="152" src="https://www.youtube.com/embed/vqeTIjubkuQ?autoplay=1" title="YouTube video player" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen style={{ borderRadius: '12px', overscrollBehavior: 'contain' }} loading="lazy" />
-                          )}
-
-                          {/* === HALF REAL (id: 2) === */}
-                          {track.id === 2 && currentPlatform === 'spotify' && (
-                            <iframe data-testid="embed-iframe" style={{ borderRadius: '12px', overscrollBehavior: 'contain' }} src="https://open.spotify.com/embed/track/6UOYiUahxxA4wWBawrfmzY?utm_source=generator&theme=0&si=df7238f3dad34764" width="100%" height="152" frameBorder="0" allowFullScreen={true} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" />
-                          )}
-                          {track.id === 2 && currentPlatform === 'apple' && (
-                            <iframe allow="autoplay *; encrypted-media *;" frameBorder="0" height="150" style={{ width: '100%', maxWidth: '660px', overflow: 'hidden', background: 'transparent', borderRadius: '12px', overscrollBehavior: 'contain' }} sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/ua/album/half-real/6769801424?i=6769801425&theme=dark" loading="lazy" />
-                          )}
-                          {track.id === 2 && currentPlatform === 'soundcloud' && (
-                            <iframe width="100%" height="166" scrolling="no" frameBorder="no" allow="autoplay; encrypted-media" style={{ borderRadius: '12px', overscrollBehavior: 'contain', background: '#111111' }} src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2322358568&color=%23111111&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true" loading="lazy" />
-                          )}
-                          {track.id === 2 && currentPlatform === 'youtube' && (
-                            <iframe width="100%" height="152" src="https://www.youtube.com/embed/Fs0ZWHbaxBg?autoplay=1" title="YouTube video player" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen style={{ borderRadius: '12px', overscrollBehavior: 'contain' }} loading="lazy" />
-                          )}
-
-                          {/* === DEEP END (id: 1) === */}
-                          {track.id === 1 && currentPlatform === 'spotify' && (
-                            <iframe data-testid="embed-iframe" style={{ borderRadius: '12px', overscrollBehavior: 'contain' }} src="https://open.spotify.com/embed/track/1EG19rhMAOtv57SfzxfG6V?utm_source=generator&theme=0&si=6852b3fa7e0c4e40" width="100%" height="152" frameBorder="0" allowFullScreen={true} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" />
-                          )}
-                          {track.id === 1 && currentPlatform === 'apple' && (
-                            <iframe allow="autoplay *; encrypted-media *;" frameBorder="0" height="150" style={{ width: '100%', maxWidth: '660px', overflow: 'hidden', background: 'transparent', borderRadius: '12px', overscrollBehavior: 'contain' }} sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/ua/album/deep-end/1895507327?i=6763819432&theme=dark" loading="lazy" />
-                          )}
-                          {track.id === 1 && currentPlatform === 'soundcloud' && (
-                            <iframe width="100%" height="166" scrolling="no" frameBorder="no" allow="autoplay; encrypted-media" style={{ borderRadius: '12px', overscrollBehavior: 'contain', background: '#111111' }} src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2316745055&color=%23151416&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true" loading="lazy" />
-                          )}
-                          {track.id === 1 && currentPlatform === 'youtube' && (
-                            <iframe width="100%" height="152" src="https://www.youtube.com/embed/QVCaTgY_r7w?autoplay=1" title="YouTube video player" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen style={{ borderRadius: '12px', overscrollBehavior: 'contain' }} loading="lazy" />
-                          )}
-
-                        </div>
-                      ) : (
-                        <div className="bg-foreground/[0.02] border border-foreground/10 rounded-2xl py-3 px-5 text-center backdrop-blur-md mb-3 flex items-center justify-center">
-                          <p className="text-xs font-mono uppercase tracking-[0.12em] text-foreground/50">Select platform to listen</p>
-                        </div>
-                      )}
-
-                      {/* Кнопки перемикання платформ */}
-                      <div className="flex flex-wrap gap-2 font-mono text-xs uppercase tracking-[0.08em]">
-                        <button 
-                          onClick={() => handleActivatePlatform(track.id, 'spotify')}
-                          className={`px-4 py-2.5 rounded-full border transition-colors ${currentPlatform === 'spotify' ? 'border-foreground bg-foreground text-background' : 'border-foreground/10 text-foreground/50 hover:text-foreground'}`}
-                        >
-                          Spotify
-                        </button>
-                        <button 
-                          onClick={() => handleActivatePlatform(track.id, 'apple')}
-                          className={`px-3 py-1.5 rounded-md border transition-all ${currentPlatform === 'apple' ? 'border-foreground bg-foreground text-background' : 'border-foreground/10 text-foreground/50 hover:text-foreground'}`}
-                        >
-                          Apple Music
-                        </button>
-                        <button 
-                          onClick={() => handleActivatePlatform(track.id, 'soundcloud')}
-                          className={`px-3 py-1.5 rounded-md border transition-all ${currentPlatform === 'soundcloud' ? 'border-foreground bg-foreground text-background' : 'border-foreground/10 text-foreground/50 hover:text-foreground'}`}
-                        >
-                          SoundCloud
-                        </button>
-                        <button 
-                          onClick={() => handleActivatePlatform(track.id, 'youtube')}
-                          className={`px-3 py-1.5 rounded-md border transition-all ${currentPlatform === 'youtube' ? 'border-foreground bg-foreground text-background' : 'border-foreground/10 text-foreground/50 hover:text-foreground'}`}
-                        >
-                          YouTube
-                        </button>
-                      </div>
-                    </div>
-
-                  </div>
-                </div>
-
-                {/* Розділювач між треками */}
-                {index < releases.length - 1 && (
-                  <div className="w-full h-[1px] bg-foreground/10 my-10 md:my-14" />
-                )}
+        <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {releases.map((release, index) => (
+            <a key={release.title} href={release.href} target="_blank" rel="noopener noreferrer" className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d09878]">
+              <div className="relative aspect-square overflow-hidden rounded-xl bg-white/5">
+                <Image src={release.image} alt={`${release.title} cover art`} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                <span className="absolute bottom-4 right-4 grid h-12 w-12 translate-y-2 place-items-center rounded-full bg-[#d09878] text-xl text-[#201713] opacity-0 transition-all group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100" aria-hidden="true">↗</span>
               </div>
-            );
-          })}
+              <div className="mt-4 flex items-start justify-between gap-4">
+                <div><h3 className="text-xl font-medium tracking-tight sm:text-2xl">{release.title}</h3><p className="mt-1 text-sm text-white/45">{release.date}</p></div>
+                <span className="mt-1 text-[10px] uppercase tracking-[0.14em] text-[#d09878]">Listen ↗</span>
+              </div>
+            </a>
+          ))}
+        </div>
+        <div className="mt-14 flex flex-wrap gap-3 border-t border-white/15 pt-7">
+          <a href="https://open.spotify.com/artist/6DyQbxEBYocDwvxPvl2gBS" target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#f5eee7] px-5 py-3 text-sm font-medium text-[#211a17] transition-colors hover:bg-[#d09878]">All music on Spotify ↗</a>
+          <a href="https://music.apple.com/ua/artist/fenko/1895075050" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/25 px-5 py-3 text-sm transition-colors hover:border-[#d09878] hover:text-[#d09878]">Apple Music ↗</a>
         </div>
       </div>
     </section>
