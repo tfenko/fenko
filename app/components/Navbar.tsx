@@ -13,7 +13,7 @@ export default function Navbar() {
           <div className="flex items-center gap-4 text-xs sm:gap-8 sm:text-sm">
             {navItems.map((item) => <a key={item.id} href={`#${item.id}`} className="text-white/70 transition-colors hover:text-[#d09878]">{item.name}</a>)}
           </div>
-          <a href="https://open.spotify.com/artist/6DyQbxEBYocDwvxPvl2gBS" target="_blank" rel="noopener noreferrer" className="hidden rounded-full bg-[#d09878] px-5 py-2.5 text-xs font-semibold text-[#201713] transition-colors hover:bg-[#e7c0a5] sm:inline-flex">Listen ↗</a>
+          <a href="https://open.spotify.com/artist/6DyQbxEBYocDwvxPvl2gBS" target="_blank" rel="noopener noreferrer" className="hidden rounded-full bg-[#d09878] px-5 py-2.5 text-xs font-semibold text-[#201713] transition-colors hover:bg-[#e7c0a5] sm:inline-flex">Listen</a>
         </div>
       </nav>
     </header>
