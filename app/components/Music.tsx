@@ -18,12 +18,6 @@ const releases = [
   { id: '1EG19rhMAOtv57SfzxfG6V', title: 'Deep End', date: 'Single', image: '/deepend.webp', quote: 'The water’s cold, the moon is high.', moods: ['Long drive', 'After dark'], accent: '#6d9698', audio: '/Deep-End.mp3' },
 ];
 
-const datedReleases = [
-  { title: 'Deep End', date: '2024', image: '/deepend.webp', releaseId: '1EG19rhMAOtv57SfzxfG6V' },
-  { title: 'Half Real', date: '08 May 2026', image: '/halfreal-2.webp', releaseId: '6UOYiUahxxA4wWBawrfmzY' },
-  { title: 'Still Get Close', date: '03 July 2026', image: '/cover3.webp', releaseId: '2bHUTKRBxnVq4MNF4ngvC4' },
-];
-
 function PlayIcon({ paused = false }: { paused?: boolean }) {
   return paused ? (
     <svg viewBox="0 0 20 20" className="h-4 w-4 fill-current" aria-hidden="true"><rect x="4" y="3" width="4" height="14" rx="1" /><rect x="12" y="3" width="4" height="14" rx="1" /></svg>
@@ -115,22 +109,6 @@ export default function Music() {
           ))}
         </div>
 
-        <section className="mt-14 border-t border-white/15 pt-7 sm:mt-16" aria-labelledby="release-timeline-title">
-          <div className="mb-6 flex items-end justify-between gap-4"><div><p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-[#c78d70]">The catalog</p><h3 id="release-timeline-title" className="font-serif text-3xl sm:text-4xl">A short timeline</h3></div><span className="text-[9px] uppercase tracking-[0.14em] text-white/35">Selected dates</span></div>
-          <ol className="release-timeline grid grid-cols-1 gap-3 sm:grid-cols-3">
-            {datedReleases.map((entry, index) => (
-              <li key={entry.title}>
-                <button type="button" onClick={() => selectRelease(releases.find((release) => release.id === entry.releaseId)!)} className="timeline-card flex w-full items-center gap-3 rounded-xl border border-white/10 p-3 text-left transition-colors hover:border-[var(--artist-accent)]">
-                  <span className="text-[9px] text-white/35">0{index + 1}</span>
-                  <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-md"><Image src={entry.image} alt="" fill sizes="44px" className="object-cover" /></div>
-                  <span className="min-w-0 flex-1"><span className="block truncate font-serif text-base">{entry.title}</span><span className="mt-1 block text-[9px] uppercase tracking-[0.1em] text-white/40">{entry.date}</span></span>
-                  <span className="h-px w-5 bg-white/20" aria-hidden="true" />
-                </button>
-              </li>
-            ))}
-          </ol>
-        </section>
-
         <div className="mt-8 flex flex-wrap gap-3 border-t border-white/15 pt-6 sm:mt-10">
           <a href="https://open.spotify.com/artist/6DyQbxEBYocDwvxPvl2gBS" target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#d7a384] px-4 py-2.5 text-xs font-medium text-[#211a17] transition-colors hover:bg-[#e7c0a5] sm:px-5 sm:py-3 sm:text-sm">All music on Spotify</a>
           <a href="https://music.apple.com/ua/artist/fenko/1895075050" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/25 px-4 py-2.5 text-xs transition-colors hover:border-[#d7a384] hover:text-[#d7a384] sm:px-5 sm:py-3 sm:text-sm">Apple Music</a>
@@ -146,19 +124,28 @@ export default function Music() {
             <button type="button" onClick={playerOpen ? collapsePlayer : closePlayer} className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/20 text-lg text-white/70 transition-colors hover:border-[#d7a384] hover:text-[#d7a384]" aria-label={playerOpen ? 'Close player' : 'Dismiss selection'}>{playerOpen ? '−' : '×'}</button>
           </div>
 
-          {playerOpen && activeRelease.audio && (
-            <div className="player-visualizer">
-              <div className="mb-2 flex items-center justify-between"><span className="text-[9px] uppercase tracking-[0.16em] text-white/45">Live sound</span><span className="text-[9px] uppercase tracking-[0.16em] text-[var(--artist-accent)]">{isPlaying ? 'Playing' : 'Ready'}</span></div>
-              <Visualizer active={isPlaying} />
-              <audio ref={audioRef} className="mt-3 block w-full" controls preload="none" src={activeRelease.audio} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)} />
-            </div>
-          )}
+          {playerOpen && (
+            <>
+              <div className="player-visualizer">
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="text-[9px] uppercase tracking-[0.16em] text-white/45">Visualizer</span>
+                  <span className="text-[9px] uppercase tracking-[0.16em] text-[var(--artist-accent)]">{activeRelease.audio ? (isPlaying ? 'Live audio' : 'Ready') : 'Ambient mode'}</span>
+                </div>
+                <Visualizer active={activeRelease.audio ? isPlaying : true} />
+                {activeRelease.audio ? (
+                  <audio ref={audioRef} className="mt-3 block w-full" controls preload="none" src={activeRelease.audio} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)} />
+                ) : (
+                  <p className="mt-2 text-[10px] text-white/40">Atmosphere mode for Spotify playback.</p>
+                )}
+              </div>
 
-          {playerOpen && !activeRelease.audio && (
-            <div>
-              <p className="mb-2 text-[10px] uppercase tracking-[0.14em] text-white/45">Play on Spotify</p>
-              <iframe key={activeRelease.id} title={`Play ${activeRelease.title} on Spotify`} className="block w-full" style={{ borderRadius: '10px' }} src={`https://open.spotify.com/embed/track/${activeRelease.id}?utm_source=generator`} height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" />
-            </div>
+              {!activeRelease.audio && (
+                <div className="mt-3">
+                  <p className="mb-2 text-[10px] uppercase tracking-[0.14em] text-white/45">Play on Spotify</p>
+                  <iframe key={activeRelease.id} title={`Play ${activeRelease.title} on Spotify`} className="block w-full" style={{ borderRadius: '10px' }} src={`https://open.spotify.com/embed/track/${activeRelease.id}?utm_source=generator`} height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" />
+                </div>
+              )}
+            </>
           )}
         </aside>
       )}
