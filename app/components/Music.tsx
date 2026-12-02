@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 
 const moods = [
@@ -41,6 +41,15 @@ export default function Music() {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const currentMood = moods.find((mood) => mood.name === activeMood) ?? moods[0];
+
+  useEffect(() => {
+    const stopTrack = () => {
+      audioRef.current?.pause();
+      setIsPlaying(false);
+    };
+    window.addEventListener('stop-artist-audio', stopTrack);
+    return () => window.removeEventListener('stop-artist-audio', stopTrack);
+  }, []);
   const matchingReleases = activeMood === 'All tracks' ? releases : releases.filter((release) => release.moods.includes(activeMood));
 
   const selectMood = (mood: (typeof moods)[number]) => {
@@ -56,6 +65,7 @@ export default function Music() {
       return;
     }
 
+    window.dispatchEvent(new Event('stop-new-release-preview'));
     audioRef.current?.pause();
     document.documentElement.style.setProperty('--artist-accent', release.accent);
     setActiveRelease(release);
@@ -106,9 +116,9 @@ export default function Music() {
           <p className="max-w-sm text-sm leading-relaxed text-white/60">Choose a mood, then find the track that sounds like it.</p>
         </div>
 
-        <div className="mb-4 flex flex-wrap gap-2" aria-label="Filter releases by mood">
+        <div className="mood-filter-row mb-4 flex flex-nowrap gap-2 overflow-x-auto pb-1" aria-label="Filter releases by mood">
           {moods.map((mood) => (
-            <button key={mood.name} type="button" onClick={() => selectMood(mood)} aria-pressed={activeMood === mood.name} className={`mood-chip rounded-full border px-4 py-2 text-xs transition-colors ${activeMood === mood.name ? 'is-active' : 'border-white/20 text-white/55 hover:border-white/45 hover:text-white'}`}>
+            <button key={mood.name} type="button" onClick={() => selectMood(mood)} aria-pressed={activeMood === mood.name} className={`mood-chip shrink-0 whitespace-nowrap rounded-full border px-3 py-2 text-xs transition-colors sm:px-4 ${activeMood === mood.name ? 'is-active' : 'border-white/20 text-white/55 hover:border-white/45 hover:text-white'}`}>
               {mood.name}
             </button>
           ))}
@@ -121,6 +131,7 @@ export default function Music() {
                 <div className={`relative aspect-square overflow-hidden rounded-lg bg-white/5 sm:rounded-xl ${activeRelease?.id === release.id ? 'ring-2 ring-[var(--artist-accent)] ring-offset-2 ring-offset-[#100d0c]' : ''}`}>
                   <Image src={release.image} alt={`${release.title} cover art`} fill sizes="(max-width: 640px) 46vw, (max-width: 1024px) 45vw, 20vw" className="release-art object-cover" />
                   <span className="absolute left-2 top-2 text-[9px] uppercase tracking-[0.15em] text-white/75 sm:left-3 sm:top-3">0{index + 1}</span>
+                  {activeRelease?.id === release.id && <span className="absolute right-2 top-2 rounded-full bg-black/65 px-2 py-1 text-[8px] uppercase tracking-[0.12em] text-white sm:right-3 sm:top-3">{isPlaying ? 'Now playing' : 'Paused'}</span>}
                   <span className="absolute bottom-2 right-2 grid h-9 w-9 place-items-center rounded-full bg-black/65 text-white sm:bottom-3 sm:right-3 sm:h-11 sm:w-11" aria-hidden="true"><PlayIcon paused={activeRelease?.id === release.id && isPlaying} /></span>
                 </div>
                 <span className="mt-2 block truncate font-serif text-base sm:mt-3 sm:text-2xl">{release.title}</span>
@@ -139,8 +150,8 @@ export default function Music() {
 
       {activeRelease && (
         <aside aria-label={`Player for ${activeRelease.title}`} className="fixed inset-x-3 bottom-3 z-[60] mx-auto flex max-w-3xl items-center gap-1.5 rounded-2xl border border-white/15 bg-[#171311]/95 px-2.5 py-2 shadow-xl shadow-black/50 backdrop-blur-xl [padding-bottom:max(0.5rem,env(safe-area-inset-bottom))] sm:inset-x-6 sm:bottom-5 sm:gap-3 sm:px-4" style={{ "--track-accent": activeRelease.accent } as React.CSSProperties}>
-          <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-md sm:h-11 sm:w-11"><Image src={activeRelease.image} alt="" fill sizes="44px" className="object-cover" /></div>
-          <div className="min-w-0 flex-1"><p className="truncate text-[11px] font-medium sm:text-sm">{activeRelease.title}</p><p className="hidden text-[9px] uppercase tracking-[0.12em] text-white/45 sm:block">FENKO · NOW PLAYING</p></div>
+          <div key={activeRelease.id} className="player-cover relative h-9 w-9 shrink-0 overflow-hidden rounded-md sm:h-11 sm:w-11"><Image src={activeRelease.image} alt="" fill sizes="44px" className="object-cover" /></div>
+          <div className="min-w-0 flex-1"><p className="truncate text-[11px] font-medium sm:text-sm">{activeRelease.title}</p><p className="mt-0.5 flex items-center gap-1.5 text-[8px] uppercase tracking-[0.12em] text-white/50 sm:text-[9px]"><span className={`h-1.5 w-1.5 rounded-full bg-[var(--track-accent)] ${isPlaying ? 'animate-pulse' : ''}`} />{isPlaying ? 'Now playing' : 'Paused'}</p></div>
           <button type="button" onClick={() => changeTrack(-1)} aria-label="Previous track" className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-white/75 hover:bg-white/10 hover:text-white"><svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true"><path d="M6 5h2v14H6zm13 1v12L9 12z" /></svg></button>
           <button type="button" onClick={togglePlayback} aria-label={isPlaying ? 'Pause' : 'Play'} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--track-accent)] text-[#211a17] transition-colors"><PlayIcon paused={isPlaying} /></button>
           <button type="button" onClick={() => changeTrack(1)} aria-label="Next track" className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-white/75 hover:bg-white/10 hover:text-white"><svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true"><path d="M16 5h2v14h-2zM5 6v12l10-6z" /></svg></button>
