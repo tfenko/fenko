@@ -42,8 +42,6 @@ export default function Music() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const currentMood = moods.find((mood) => mood.name === activeMood) ?? moods[0];
   const matchingReleases = activeMood === 'All tracks' ? releases : releases.filter((release) => release.moods.includes(activeMood));
-  const moodPick = matchingReleases[0];
-  const stageRelease = activeRelease ?? moodPick;
 
   const selectMood = (mood: (typeof moods)[number]) => {
     setActiveMood(mood.name);
@@ -114,12 +112,6 @@ export default function Music() {
               {mood.name}
             </button>
           ))}
-        </div>
-
-        <div className="mood-stage mb-8 flex min-h-[72px] items-center gap-3 rounded-xl border border-white/10 px-4 py-3 sm:mb-9 sm:px-5" aria-live="polite">
-          {stageRelease && <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md"><Image src={stageRelease.image} alt="" fill sizes="48px" className="object-cover" /></div>}
-          <div className="min-w-0 flex-1"><p className="truncate text-[10px] uppercase tracking-[0.16em] text-white/40">{activeRelease ? `${isPlaying ? 'Now playing' : 'Selected'} · ${activeRelease.title}` : moodPick ? `Start here · ${moodPick.title}` : 'Your collection'}</p><p className="mt-1 truncate text-sm text-white/70">{activeRelease ? (isPlaying ? 'Sound in motion.' : 'Ready when you are.') : currentMood.note}</p></div>
-          <div className="ml-auto w-16 shrink-0 sm:w-32"><Visualizer active={Boolean(isPlaying && activeRelease?.audio)} /></div>
         </div>
 
         <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-5">
