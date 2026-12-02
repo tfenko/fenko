@@ -81,11 +81,6 @@ export default function Music() {
     setActiveRelease(null);
   };
 
-  const collapsePlayer = () => {
-    audioRef.current?.pause();
-    setIsPlaying(false);
-    setPlayerOpen(false);
-  };
 
   return (
     <section id="music" className="relative scroll-mt-24 bg-[#100d0c] px-5 py-16 text-[#f5eee7] sm:px-10 sm:py-24 lg:px-16">
