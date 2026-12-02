@@ -1,4 +1,14 @@
 import './globals.css';
+import { Cormorant_Garamond, DM_Sans } from 'next/font/google';
+
+const bodyFont = DM_Sans({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
+const displayFont = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  style: ['normal', 'italic'],
+  variable: '--font-editorial',
+  display: 'swap',
+});
 import { ThemeContext } from './components/ThemeContext';
 import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/next';
@@ -8,7 +18,7 @@ import Navbar from './components/Navbar';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${bodyFont.variable} ${displayFont.variable}`} suppressHydrationWarning>
       <head>
         <title>FENKO</title>
       </head>

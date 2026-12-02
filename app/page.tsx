@@ -8,11 +8,11 @@ import Footer from './components/Footer';
 
 export const metadata: Metadata = {
   title: 'FENKO // Official Website',
-  description: 'Official archive of FENKO (fenkomus). Alternative R&B, Dark Soundscapes, and Cinematic Soul Trap production. Author of the novel "Exit from Full Screen Mode".',
+  description: 'Official archive of FENKO (fenkomus). Alternative R&B, dark soundscapes and cinematic soul trap production from Lviv, Ukraine.',
   keywords: [
     'fenko', 'fenkomus', 'fenko space', 'dark r&b', 
     'alternative r&b', 'cinematic soul trap', 'deep end fenko', 
-    'half real', 'music producer lviv', 'exit from full screen mode'
+    'half real', 'music producer lviv'
   ],
   authors: [{ name: 'FENKO', url: 'https://fenko.space' }],
   creator: 'FENKO',
