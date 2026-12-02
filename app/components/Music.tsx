@@ -11,8 +11,8 @@ const moods = [
 ];
 
 const releases = [
-  { id: '1IGkLnU0hXGfxpRAs4PMGf', title: 'Leave Me Alone', date: 'Latest single', image: '/leavemealone.webp', quote: 'Leave me alone. Don’t leave me alone.', moods: ['Heartbreak', 'After dark'], accent: '#c78d70' },
-  { id: '11iZRBxAH3UAKWttr9L9dF', title: 'Cathedral', date: 'Single', image: '/cover4.webp', quote: 'This is my cathedral, where all my ghosts remain.', moods: ['After dark'], accent: '#b98aab' },
+  { id: '1IGkLnU0hXGfxpRAs4PMGf', title: 'Leave Me Alone', date: 'Latest single', image: '/leavemealone.webp', quote: 'Leave me alone. Don’t leave me alone.', moods: ['Heartbreak', 'After dark'], accent: '#c78d70', audio: '/Leave-Me-Alone.mp3' },
+  { id: '11iZRBxAH3UAKWttr9L9dF', title: 'Cathedral', date: 'Single', image: '/cover4.webp', quote: 'This is my cathedral, where all my ghosts remain.', moods: ['After dark'], accent: '#b98aab', audio: '/My-Cathedral.mp3' },
   { id: '2bHUTKRBxnVq4MNF4ngvC4', title: 'Still Get Close', date: 'Single', image: '/cover3.webp', quote: 'One touch. That’s enough.', moods: ['Heartbreak', 'After dark'], accent: '#bd8068', audio: '/Still-Get-Close.mp3' },
   { id: '6UOYiUahxxA4wWBawrfmzY', title: 'Half Real', date: 'Single', image: '/halfreal-2.webp', quote: 'You move like static in my room.', moods: ['Heartbreak', 'After dark'], accent: '#c86673', audio: '/Half-Real.mp3' },
   { id: '1EG19rhMAOtv57SfzxfG6V', title: 'Deep End', date: 'Single', image: '/deepend.webp', quote: 'The water’s cold, the moon is high.', moods: ['Long drive', 'After dark'], accent: '#6d9698', audio: '/Deep-End.mp3' },
@@ -43,6 +43,7 @@ export default function Music() {
   const currentMood = moods.find((mood) => mood.name === activeMood) ?? moods[0];
   const matchingReleases = activeMood === 'All tracks' ? releases : releases.filter((release) => release.moods.includes(activeMood));
   const moodPick = matchingReleases[0];
+  const stageRelease = activeRelease ?? moodPick;
 
   const selectMood = (mood: (typeof moods)[number]) => {
     setActiveMood(mood.name);
@@ -72,7 +73,7 @@ export default function Music() {
   };
 
   return (
-    <section id="music" className="scroll-enter relative scroll-mt-24 overflow-hidden bg-[#100d0c] px-5 py-16 text-[#f5eee7] sm:px-10 sm:py-24 lg:px-16">
+    <section id="music" className="relative scroll-mt-24 bg-[#100d0c] px-5 py-16 text-[#f5eee7] sm:px-10 sm:py-24 lg:px-16">
       <div className="relative mx-auto max-w-[1440px]">
         <div className="mb-7 flex flex-col gap-4 border-b border-white/15 pb-6 sm:mb-9 sm:flex-row sm:items-end sm:justify-between">
           <div><p className="mb-3 text-[10px] uppercase tracking-[0.2em] text-[#c78d70]">The songs · find your frequency</p><h2 className="font-serif text-4xl font-medium tracking-[-0.04em] sm:text-7xl">Enter the sound</h2></div>
@@ -88,8 +89,9 @@ export default function Music() {
         </div>
 
         <div className="mood-stage mb-8 flex min-h-[72px] items-center gap-3 rounded-xl border border-white/10 px-4 py-3 sm:mb-9 sm:px-5" aria-live="polite">
-          {moodPick && <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md"><Image src={moodPick.image} alt="" fill sizes="48px" className="object-cover" /></div>}
-          <div><p className="text-[10px] uppercase tracking-[0.16em] text-white/40">{moodPick ? `Start here · ${moodPick.title}` : 'Your collection'}</p><p className="mt-1 text-sm text-white/70">{currentMood.note}</p></div>
+          {stageRelease && <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md"><Image src={stageRelease.image} alt="" fill sizes="48px" className="object-cover" /></div>}
+          <div className="min-w-0 flex-1"><p className="truncate text-[10px] uppercase tracking-[0.16em] text-white/40">{activeRelease ? `${isPlaying ? 'Now playing' : 'Selected'} · ${activeRelease.title}` : moodPick ? `Start here · ${moodPick.title}` : 'Your collection'}</p><p className="mt-1 truncate text-sm text-white/70">{activeRelease ? (isPlaying ? 'Sound in motion.' : 'Ready when you are.') : currentMood.note}</p></div>
+          <div className="ml-auto w-16 shrink-0 sm:w-32"><Visualizer active={Boolean(isPlaying && activeRelease?.audio)} /></div>
         </div>
 
         <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-5">
@@ -116,7 +118,7 @@ export default function Music() {
       </div>
 
       {activeRelease && (
-        <aside aria-label={`Player for ${activeRelease.title}`} className={`player-dock relative mx-auto mt-6 max-w-xl overflow-hidden rounded-2xl border border-white/15 bg-[#171311] p-3 shadow-xl shadow-black/30 sm:fixed sm:inset-x-6 sm:bottom-5 sm:z-[60] sm:mt-0 sm:p-4 ${playerOpen ? 'min-h-[196px]' : 'h-[76px]'}`}>
+        <aside aria-label={`Player for ${activeRelease.title}`} className={`player-dock fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-xl overflow-hidden rounded-2xl border border-white/15 bg-[#171311] p-3 shadow-xl shadow-black/50 [padding-bottom:max(0.75rem,env(safe-area-inset-bottom))] sm:inset-x-6 sm:bottom-5 sm:p-4 ${playerOpen ? 'min-h-[196px]' : 'h-[76px]'}`}>
           <div className="mb-3 flex h-11 items-center gap-3">
             <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-md"><Image src={activeRelease.image} alt="" fill sizes="44px" className="object-cover" /></div>
             <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium">{activeRelease.title}</p><p className="text-[10px] uppercase tracking-[0.12em] text-white/45">FENKO · {activeRelease.audio ? 'Local audio' : 'Spotify'}</p></div>
@@ -129,9 +131,9 @@ export default function Music() {
               <div className="player-visualizer">
                 <div className="mb-2 flex items-center justify-between">
                   <span className="text-[9px] uppercase tracking-[0.16em] text-white/45">Visualizer</span>
-                  <span className="text-[9px] uppercase tracking-[0.16em] text-[var(--artist-accent)]">{activeRelease.audio ? (isPlaying ? 'Live audio' : 'Ready') : 'Ambient mode'}</span>
+                  <span className="text-[9px] uppercase tracking-[0.16em] text-[var(--artist-accent)]">{isPlaying ? 'Live audio' : 'Ready'}</span>
                 </div>
-                <Visualizer active={activeRelease.audio ? isPlaying : true} />
+                <Visualizer active={Boolean(activeRelease.audio && isPlaying)} />
                 {activeRelease.audio ? (
                   <audio ref={audioRef} className="mt-3 block w-full" controls preload="none" src={activeRelease.audio} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)} />
                 ) : (
