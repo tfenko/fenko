@@ -10,7 +10,7 @@ const platforms = [
 
 export default function Hero() {
   return (
-    <section className="relative isolate flex min-h-[82svh] items-center overflow-hidden bg-[#100d0c] text-[#f5eee7] sm:min-h-screen">
+    <section className="relative isolate flex min-h-[72svh] items-center overflow-hidden bg-[#100d0c] text-[#f5eee7] sm:min-h-screen">
       <Image src="/vibe.png" alt="" fill priority sizes="100vw" className="absolute inset-0 -z-20 object-cover object-center opacity-25" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#100d0c]/95 via-[#100d0c]/72 to-[#100d0c]/30" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#100d0c] via-transparent to-[#100d0c]/45" />
