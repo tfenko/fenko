@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 
 export default function Rotation() {
   const [playerLoaded, setPlayerLoaded] = useState(false);
@@ -16,18 +17,22 @@ export default function Rotation() {
         {playerLoaded ? (
           <iframe title="FENKO's current playlist on Spotify" className="w-full" style={{ borderRadius: '14px' }} src="https://open.spotify.com/embed/playlist/4cy88PJ0imBgxlQ9a2MkAz?utm_source=generator" height="352" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" />
         ) : (
-          <div className="flex min-h-[280px] flex-col justify-between rounded-2xl border border-white/10 bg-[#211b18] p-6 sm:min-h-[352px] sm:p-8">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#c78d70]">FENKO · PLAYLIST</p>
-                <h3 className="mt-3 font-serif text-3xl text-[#f5eee7] sm:text-4xl">Noir Vibes</h3>
-                <p className="mt-2 text-sm text-white/55">Late-night sounds, handpicked for the long way home.</p>
+          <div className="relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#211b18] p-6 sm:min-h-[352px] sm:p-8">
+            <Image src="/vibe.webp" alt="" fill sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover opacity-35" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#100d0c]/90 via-[#100d0c]/70 to-[#100d0c]/40" />
+            <div className="relative z-10 flex flex-1 flex-col justify-between">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#c78d70]">FENKO · PLAYLIST</p>
+                  <h3 className="mt-3 font-serif text-3xl text-[#f5eee7] sm:text-4xl">Noir Vibes</h3>
+                  <p className="mt-2 text-sm text-white/65">Late-night sounds, handpicked for the long way home.</p>
+                </div>
+                <span className="text-xs text-white/55">Spotify</span>
               </div>
-              <span className="text-xs text-white/45">Spotify</span>
+              <button type="button" onClick={() => setPlayerLoaded(true)} className="mt-8 inline-flex min-h-11 w-fit items-center gap-3 rounded-full bg-[#d7a384] px-5 text-sm font-medium text-[#211a17] transition-transform hover:scale-[1.02]">
+                Open Spotify player <span aria-hidden="true">↗</span>
+              </button>
             </div>
-            <button type="button" onClick={() => setPlayerLoaded(true)} className="mt-8 inline-flex min-h-11 w-fit items-center gap-3 rounded-full bg-[#d7a384] px-5 text-sm font-medium text-[#211a17] transition-transform hover:scale-[1.02]">
-              Load playlist player <span aria-hidden="true">↗</span>
-            </button>
           </div>
         )}
       </div>
