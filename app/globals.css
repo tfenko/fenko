@@ -87,3 +87,107 @@ input:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   .sound-ring { animation: none; opacity: .16; transform: translate(-50%, -50%) scale(.95); }
 }
+
+
+/* Scroll-led motion, with still-content fallbacks for older browsers. */
+@supports (animation-timeline: view()) {
+  .scroll-enter {
+    animation: section-rise both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 36%;
+  }
+}
+
+@keyframes section-rise {
+  from { opacity: .45; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-kicker,
+.hero-title,
+.hero-copy,
+.hero-actions,
+.hero-platforms {
+  animation: hero-rise .85s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.hero-title { animation-delay: .08s; }
+.hero-copy { animation-delay: .16s; }
+.hero-actions { animation-delay: .23s; }
+.hero-platforms { animation-delay: .3s; }
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.release-card {
+  transition: transform .3s cubic-bezier(.2,.75,.25,1);
+}
+
+.release-card:active {
+  transform: scale(.985);
+}
+
+.release-art {
+  transition: transform .45s cubic-bezier(.2,.75,.25,1), filter .35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .release-card:hover .release-art {
+    transform: scale(1.035);
+    filter: brightness(.82);
+  }
+}
+
+.player-dock {
+  animation: dock-rise .35s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes dock-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  z-index: 100;
+  inset: 0 0 auto;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #d7a384, #f0d1bb);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+@supports (animation-timeline: scroll()) {
+  body::before {
+    animation: page-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes page-progress {
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-kicker,
+  .hero-title,
+  .hero-copy,
+  .hero-actions,
+  .hero-platforms,
+  .player-dock {
+    animation: none;
+  }
+
+  .release-card,
+  .release-art {
+    transition: none;
+  }
+
+  body::before {
+    display: none;
+  }
+}
