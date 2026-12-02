@@ -1,6 +1,6 @@
 export default function Rotation() {
   return (
-    <section id="rotation" className="bg-[#191311] px-6 py-16 text-[#f5eee7] sm:px-10 sm:py-20 lg:px-16">
+    <section id="rotation" className="scroll-enter bg-[#191311] px-6 py-16 text-[#f5eee7] sm:px-10 sm:py-20 lg:px-16">
       <div className="mx-auto grid max-w-[1200px] gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
         <div>
           <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#c78d70]">On repeat</p>
