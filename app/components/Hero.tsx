@@ -19,11 +19,11 @@ export default function Hero() {
         <div className="mt-12 grid gap-8 border-t border-white/20 pt-7 md:grid-cols-12 md:items-end">
           <p className="text-xl leading-snug text-white/75 sm:text-2xl md:col-span-5">Songs for the part of the night that stays with you.</p>
           <div className="flex flex-wrap gap-3 md:col-span-7 md:justify-end">
-            <a href="#music" className="inline-flex min-h-12 items-center rounded-full bg-[#c78d70] px-6 text-sm font-semibold text-[#201713] transition-colors hover:bg-[#e7c0a5]">Enter the sound <span aria-hidden="true" className="ml-4">↓</span></a>
+            <a href="#music" className="inline-flex min-h-12 items-center rounded-full bg-[#c78d70] px-6 text-sm font-semibold text-[#201713] transition-colors hover:bg-[#e7c0a5]">Enter the sound </a>
             <a href="https://open.spotify.com/artist/6DyQbxEBYocDwvxPvl2gBS" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-full border border-white/35 px-6 text-sm text-white transition-colors hover:border-white hover:bg-white/10">Listen on Spotify <span aria-hidden="true" className="ml-4">↗</span></a>
           </div>
         </div>
-        <div className="mt-14 flex flex-wrap gap-x-7 gap-y-3 text-[11px] uppercase tracking-[0.15em] text-white/55">{platforms.map((p) => <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#d7a384]">{p.name} ↗</a>)}</div>
+        <div className="mt-14 flex flex-wrap gap-x-7 gap-y-3 text-[11px] uppercase tracking-[0.15em] text-white/55">{platforms.map((p) => <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#d7a384]">{p.name}</a>)}</div>
       </div>
     </section>
   );
