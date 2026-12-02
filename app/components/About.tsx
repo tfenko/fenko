@@ -1,93 +1,24 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { Cormorant_Garamond } from 'next/font/google';
 import Image from 'next/image';
-
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['300', '400'],
-  style: ['normal', 'italic'],
-});
 
 export default function About() {
   return (
-    <section id="about" className="relative w-full min-h-screen flex items-center justify-center bg-background text-foreground py-24 px-6 md:px-16 border-t border-foreground/10 transition-colors duration-600">
-      <div className="max-w-5xl w-full grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-20 items-center">
-        
-        {/* ЛІВА СТОРОНА: Фото артиста */}
-        <motion.div 
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="col-span-1 md:col-span-5 w-full aspect-[3/4] relative overflow-hidden bg-foreground/5 group"
-        >
-          <Image
-            src="/ava2.webp"
-            alt="FENKO Artist Portrait"
-            fill
-            sizes="(max-w-768px) 100vw, 40vw"
-            quality={90}
-            className="object-cover grayscale contrast-115 brightness-95 transition-all duration-1000 group-hover:scale-105 group-hover:grayscale-0"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-background/20 to-transparent pointer-events-none" />
-        </motion.div>
-
-        {/* ПРАВА СТОРОНА: Текст Біографії */}
-        <div className="col-span-1 md:col-span-7 flex flex-col justify-center">
-          <motion.p 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 0.4 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-[9px] font-mono tracking-[0.5em] uppercase mb-6 text-foreground/40"
-          >
-            // BIOGRAPHY // CONTEXT
-          </motion.p>
-
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, ease: "easeOut" }}
-            className={`${cormorant.className} text-4xl md:text-5xl font-light tracking-tight mb-8 text-foreground`}
-          >
-            Fenko
-          </motion.h2>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.2, delay: 0.2, ease: "easeOut" }}
-            className="font-sans text-xs md:text-sm text-foreground/70 space-y-6 leading-relaxed font-light tracking-wide max-w-xl"
-          >
-            <p>
-              Operating under the moniker <span className="text-foreground font-normal">FENKO</span>, the Lviv-based producer and artist builds dark, immersive soundscapes at the intersection of alternative R&B and cinematic soul trap.
-            </p>
-            <p className="italic font-light text-foreground/60">
-              "Some people only exist after midnight."
-            </p>
-            <p>
-              Driven by a heavy late-night aesthetic, the project rejects artificial conceptuality in favor of raw atmospheric depth. It serves as an exploration of fleeting nighttime encounters, emotional friction, and the quiet spaces found within digital and physical noise.
-            </p>
-          </motion.div>
-
-          {/* Технічні маркери внизу */}
-          <motion.div 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, delay: 0.4 }}
-            className="mt-12 pt-6 border-t border-foreground/10 flex flex-wrap gap-x-8 gap-y-2 font-mono text-[9px] tracking-widest text-foreground/40 uppercase"
-          >
-            <div>Origin: <span className="text-foreground/60">Lviv, UA</span></div>
-            <div>Focus: <span className="text-foreground/60">Alternative R&B</span></div>
-            <div>Status: <span className="text-foreground/60">Independent</span></div>
-          </motion.div>
+    <section id="about" className="bg-[#e9e6de] px-6 py-24 text-[#191a16] sm:px-10 sm:py-32 lg:px-16">
+      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-12 md:items-center lg:gap-20">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#d6d2c8] md:col-span-5">
+          <Image src="/ava2.webp" alt="FENKO artist portrait" fill sizes="(max-width: 768px) 100vw, 42vw" className="object-cover object-center" />
         </div>
-
+        <div className="md:col-span-7">
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-[#72766a]">The artist</p>
+          <h2 className="text-5xl font-semibold tracking-[-0.06em] sm:text-6xl">After dark,<br /><span className="text-[#748c35]">FENKO finds a sound.</span></h2>
+          <div className="mt-8 max-w-2xl space-y-5 text-base leading-relaxed text-[#565950] sm:text-lg">
+            <p>FENKO is a Lviv-based artist and producer making alternative R&B shaped by late-night moods, close-up stories, and cinematic soul.</p>
+            <p>Minimal production leaves room for the details: a voice, a feeling, and the moment after everything else goes quiet.</p>
+          </div>
+          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-[#191a16]/15 pt-5 text-sm">
+            <p><span className="text-[#85877f]">Based in</span> <span className="ml-2 font-medium">Lviv, Ukraine</span></p>
+            <p><span className="text-[#85877f]">Sound</span> <span className="ml-2 font-medium">Alternative R&amp;B</span></p>
+          </div>
+        </div>
       </div>
     </section>
   );
