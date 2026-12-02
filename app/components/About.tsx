@@ -11,7 +11,7 @@ export default function About() {
         <div>
           <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#c78d70]">A little about the artist</p>
           <h2 className="max-w-2xl font-serif text-4xl font-medium leading-[0.98] tracking-[-0.05em] sm:text-6xl">A world built for the hours <span className="font-serif italic text-[#c78d70]">after dark.</span></h2>
-          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/60 sm:text-base">FENKO is an independent artist and producer from Lviv, Ukraine, making alternative R&amp;B with a cinematic edge. Intimate vocals and shadowy textures turn fleeting moments into songs that linger.</p>
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/60 sm:text-base">FENKO is an independent artist and producer from Lviv, blending alternative R&amp;B, intimate vocals and cinematic after-dark production.</p>
           <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-4 text-xs"><span><span className="text-white/40">Based in</span><span className="ml-2">Lviv, Ukraine</span></span><span><span className="text-white/40">Sound</span><span className="ml-2">Alternative R&amp;B</span></span></div>
         </div>
       </div>
