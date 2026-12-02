@@ -9,7 +9,7 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0c0a09] px-6 pb-8 pt-16 text-[#f5eee7] sm:px-10 lg:px-16">
+    <footer className="scroll-enter bg-[#0c0a09] px-6 pb-8 pt-16 text-[#f5eee7] sm:px-10 lg:px-16">
       <div className="mx-auto max-w-[1440px]">
         <div className="grid gap-10 border-b border-white/15 pb-10 md:grid-cols-2 md:items-end">
           <div><p className="mb-3 text-[10px] uppercase tracking-[0.2em] text-[#c78d70]">Keep in touch</p><h2 className="font-serif text-4xl font-medium tracking-[-0.05em] sm:text-6xl">Stay close to the music.</h2></div>
