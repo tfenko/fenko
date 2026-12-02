@@ -1,82 +1,18 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { Cormorant_Garamond } from 'next/font/google';
-
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['300', '400'],
-  style: ['normal', 'italic'],
-});
-
 export default function Rotation() {
   return (
-    <section id="rotation" className="relative z-10 w-full bg-background text-foreground py-16 md:py-24 px-6 md:px-16 border-t border-foreground/10 transition-colors duration-600">
-      <div className="max-w-5xl mx-auto w-full">
-        
-        {/* Заголовок секції */}
-        <div className="mb-10 md:mb-14 border-b border-foreground/10 pb-5 flex flex-col sm:flex-row justify-between items-center sm:items-end text-center sm:text-left gap-4">
-          <div>
-            <p className="font-sans text-[9px] tracking-[0.5em] text-foreground/40 uppercase mb-2">// CURATED SOUNDS</p>
-            <h2 className={`${cormorant.className} text-3xl md:text-4xl font-light tracking-tight text-foreground`}>In Rotation</h2>
+    <section id="rotation" className="bg-[#c5a48e] px-6 py-24 text-[#211a17] sm:px-10 sm:py-32 lg:px-16">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-5">
+            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#704632]">On repeat</p>
+            <h2 className="text-5xl font-medium leading-[0.95] tracking-[-0.06em] sm:text-7xl">A playlist for<br /><span className="font-serif italic">the long way home.</span></h2>
+            <p className="mt-7 max-w-md text-base leading-relaxed text-[#49382e]">Tracks in FENKO’s current rotation: late-night discoveries, old favorites and sounds that make their way into the next song.</p>
+            <a href="https://open.spotify.com/playlist/4cy88PJ0imBgxlQ9a2MkAz" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-12 items-center rounded-full bg-[#211a17] px-6 text-sm font-medium text-[#f5eee7] transition-colors hover:bg-[#704632]">Open playlist ↗</a>
           </div>
-          <span className="text-[9px] font-mono text-foreground/30 tracking-widest hidden sm:block">NOCTURNAL VIBES // SPOTIFY</span>
+          <div className="lg:col-span-7">
+            <iframe title="FENKO's current playlist on Spotify" style={{ borderRadius: '14px' }} src="https://open.spotify.com/embed/playlist/4cy88PJ0imBgxlQ9a2MkAz?utm_source=generator" width="100%" height="352" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" />
+          </div>
         </div>
-
-        {/* Контентний блок */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          
-          {/* Опис та концепт плейлиста */}
-          <motion.div 
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="lg:col-span-5 flex flex-col justify-center text-center lg:text-left"
-          >
-            <span className="text-[9px] font-mono tracking-[0.3em] uppercase text-foreground/40 block mb-3">
-              [ Curator : FENKO ]
-            </span>
-            <h3 className={`${cormorant.className} text-2xl md:text-3xl font-light mb-3 text-foreground`}>
-              Noir Vibes
-            </h3>
-            <p className="text-xs md:text-sm text-foreground/60 leading-relaxed font-light mb-6 max-w-sm mx-auto lg:mx-0">
-              A collection of tracks I listen to regularly. Music that inspires my creative process and defines my current sound preferences.
-            </p>
-
-            <div className="pt-5 border-t border-foreground/10 flex flex-wrap justify-center lg:justify-start gap-6 font-mono text-[9px] tracking-widest text-foreground/40 uppercase">
-              <div>Vibe: <span className="text-foreground/70">Late Night</span></div>
-              <div>Genre: <span className="text-foreground/70">Dark R&B / Soul</span></div>
-            </div>
-          </motion.div>
-
-          {/* Віджет Spotify з твоїм компактним кодом */}
-          <motion.div 
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="lg:col-span-7 w-full relative"
-          >
-            <div className="absolute -inset-1 bg-gradient-to-r from-foreground/10 via-foreground/5 to-transparent blur-2xl opacity-40 pointer-events-none rounded-3xl" />
-
-            <div className="relative w-full bg-foreground/[0.02] border border-foreground/10 rounded-2xl p-2 backdrop-blur-md shadow-xl overflow-hidden overscroll-contain">
-              <iframe 
-                data-testid="embed-iframe" 
-                style={{ borderRadius: '12px', overscrollBehavior: 'contain' }} 
-                src="https://open.spotify.com/embed/playlist/4cy88PJ0imBgxlQ9a2MkAz?utm_source=generator&si=89f88ebcb91144ed" 
-                width="100%" 
-                height="352" 
-                frameBorder="0" 
-                allowFullScreen={true}
-                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                loading="lazy"
-              />
-            </div>
-          </motion.div>
-
-        </div>
-
       </div>
     </section>
   );
