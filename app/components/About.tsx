@@ -4,7 +4,7 @@ export default function About() {
   return (
     <section id="about" className="scroll-enter bg-[#100d0c] px-6 py-14 text-[#f5eee7] sm:px-10 sm:py-16 lg:px-16">
       <div className="mx-auto grid max-w-[1100px] gap-8 md:grid-cols-[220px_1fr] md:items-center lg:gap-12">
-        <div className="relative aspect-[4/5] w-full max-w-[220px] overflow-hidden rounded-xl bg-white/5">
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-white/5 md:max-w-[220px]">
           <Image src="/ava2.png" alt="FENKO artist portrait" fill sizes="(max-width: 768px) 80vw, 220px" className="object-cover object-center" />
           <div className="absolute inset-x-0 bottom-0 flex justify-between bg-gradient-to-t from-black/70 to-transparent px-4 pb-4 pt-12 text-[9px] uppercase tracking-[0.16em] text-white/75"><span>FENKO</span><span>Lviv, UA</span></div>
         </div>
