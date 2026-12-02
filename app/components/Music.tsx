@@ -75,6 +75,24 @@ export default function Music() {
     void audio.play().catch(() => setIsPlaying(false));
   };
 
+  const togglePlayback = () => {
+    if (!audioRef.current) return;
+    if (isPlaying) audioRef.current.pause();
+    else void audioRef.current.play().catch(() => {});
+  };
+
+  const changeTrack = (direction: -1 | 1) => {
+    if (!activeRelease) return;
+    const index = releases.findIndex((track) => track.id === activeRelease.id);
+    selectRelease(releases[(index + direction + releases.length) % releases.length]);
+  };
+
+  const changeVolume = (value: number) => {
+    const nextVolume = Math.max(0, Math.min(1, value));
+    setVolume(nextVolume);
+    if (audioRef.current) audioRef.current.volume = nextVolume;
+  };
+
   const closePlayer = () => {
     audioRef.current?.pause();
     setIsPlaying(false);
