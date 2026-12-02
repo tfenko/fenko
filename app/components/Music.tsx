@@ -11,6 +11,19 @@ const releases = [
   { id: '1EG19rhMAOtv57SfzxfG6V', title: 'Deep End', date: 'Single', image: '/deepend.webp' },
 ];
 
+function PlayIcon({ paused = false }: { paused?: boolean }) {
+  return paused ? (
+    <svg viewBox="0 0 20 20" className="h-4 w-4 fill-current" aria-hidden="true">
+      <rect x="4" y="3" width="4" height="14" rx="1" />
+      <rect x="12" y="3" width="4" height="14" rx="1" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 20 20" className="h-4 w-4 fill-current" aria-hidden="true">
+      <path d="M6 3.8c0-.8.9-1.3 1.6-.9l9 5.2a1 1 0 010 1.8l-9 5.2c-.7.4-1.6-.1-1.6-.9V3.8z" />
+    </svg>
+  );
+}
+
 export default function Music() {
   const [activeRelease, setActiveRelease] = useState<(typeof releases)[number] | null>(null);
   const [playerOpen, setPlayerOpen] = useState(false);
@@ -29,7 +42,7 @@ export default function Music() {
               <div className={`relative aspect-square overflow-hidden rounded-lg bg-white/5 sm:rounded-xl ${activeRelease?.id === release.id ? 'ring-2 ring-[#d7a384] ring-offset-2 ring-offset-[#100d0c]' : ''}`}>
                 <Image src={release.image} alt="" fill sizes="(max-width: 640px) 46vw, (max-width: 1024px) 45vw, 20vw" className="object-cover sm:transition-transform sm:duration-300 sm:group-hover:scale-[1.03]" />
                 <span className="absolute left-2 top-2 text-[9px] uppercase tracking-[0.15em] text-white/75 sm:left-3 sm:top-3">0{index + 1}</span>
-                <span className="absolute bottom-2 right-2 grid h-9 w-9 place-items-center rounded-full bg-black/65 text-sm text-white sm:bottom-3 sm:right-3 sm:h-11 sm:w-11 sm:text-base" aria-hidden="true">{activeRelease?.id === release.id ? '♫' : '▶'}</span>
+                <span className="absolute bottom-2 right-2 grid h-9 w-9 place-items-center rounded-full bg-black/65 text-white sm:bottom-3 sm:right-3 sm:h-11 sm:w-11" aria-hidden="true"><PlayIcon paused={activeRelease?.id === release.id} /></span>
               </div>
               <span className="mt-2 block truncate font-serif text-base sm:mt-3 sm:text-2xl">{release.title}</span>
               <span className="mt-1 block text-[9px] uppercase tracking-[0.1em] text-white/45 sm:text-[10px] sm:tracking-[0.12em]">{release.date}</span>
@@ -37,13 +50,13 @@ export default function Music() {
           ))}
         </div>
         <div className="mt-8 flex flex-wrap gap-3 border-t border-white/15 pt-6 sm:mt-10">
-          <a href="https://open.spotify.com/artist/6DyQbxEBYocDwvxPvl2gBS" target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#d7a384] px-4 py-2.5 text-xs font-medium text-[#211a17] transition-colors hover:bg-[#e7c0a5] sm:px-5 sm:py-3 sm:text-sm">All music on Spotify ↗</a>
-          <a href="https://music.apple.com/ua/artist/fenko/1895075050" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/25 px-4 py-2.5 text-xs transition-colors hover:border-[#d7a384] hover:text-[#d7a384] sm:px-5 sm:py-3 sm:text-sm">Apple Music ↗</a>
+          <a href="https://open.spotify.com/artist/6DyQbxEBYocDwvxPvl2gBS" target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#d7a384] px-4 py-2.5 text-xs font-medium text-[#211a17] transition-colors hover:bg-[#e7c0a5] sm:px-5 sm:py-3 sm:text-sm">All music on Spotify</a>
+          <a href="https://music.apple.com/ua/artist/fenko/1895075050" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/25 px-4 py-2.5 text-xs transition-colors hover:border-[#d7a384] hover:text-[#d7a384] sm:px-5 sm:py-3 sm:text-sm">Apple Music</a>
         </div>
       </div>
 
       {activeRelease && (
-        <aside aria-label={`Spotify player for ${activeRelease.title}`} className={`fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-xl overflow-hidden rounded-2xl border border-white/15 bg-[#171311] p-3 shadow-2xl shadow-black/50 [padding-bottom:max(0.75rem,env(safe-area-inset-bottom))] sm:inset-x-6 sm:bottom-5 sm:p-4 ${playerOpen ? 'h-[250px]' : 'h-[76px]'}`}>
+        <aside aria-label={`Spotify player for ${activeRelease.title}`} className={`relative mx-auto mt-6 max-w-xl overflow-hidden rounded-2xl border border-white/15 bg-[#171311] p-3 shadow-xl shadow-black/30 sm:fixed sm:inset-x-6 sm:bottom-5 sm:z-[60] sm:mt-0 sm:p-4 ${playerOpen ? 'h-[250px]' : 'h-[76px]'}`}>
           <div className="mb-2 flex h-11 items-center gap-3">
             <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-md"><Image src={activeRelease.image} alt="" fill sizes="44px" className="object-cover" /></div>
             <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium">{activeRelease.title}</p><p className="text-[10px] uppercase tracking-[0.12em] text-white/45">FENKO · Spotify</p></div>
